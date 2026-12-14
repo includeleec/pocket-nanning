@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-composition-variables='[{"id":"title","type":"string","label":"片名","default":"三街两巷"},{"id":"end","type":"string","label":"尾题","default":"老街早市"}]'>
+<head><meta charset="utf-8"><title>三街两巷 · 老街早市</title>
+<meta name="credits" content="Map data © OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright">
+<script src="vendor/gsap.min.js"></script><script src="vendor/three.min.js"></script>
+<style id="om-fonts">
+@font-face{font-family:Kai;src:url(assets/fonts/LXGWWenKai-500.woff)}
+@font-face{font-family:EB;src:url(assets/fonts/EBGaramond-600.woff)}
+</style>
+<style>
+html,body,#film{width:100%;height:100%;overflow:hidden;margin:0}
+#film{position:relative;background:linear-gradient(#dfede4,#fff2d9 49%,#f5eedc 78%);font-family:Kai,serif;color:#174b3e}
+canvas,#dawn{position:absolute;inset:0;width:100%;height:100%}
+#dawn{background:linear-gradient(#efe4cf,#ffdeb6 45%,#f7eacf 73%)}
+#grain{opacity:.12;mix-blend-mode:multiply}
+#heading{position:absolute;left:0;right:0;top:157px;text-align:center}
+#head,#last{position:absolute;width:100%}#last{opacity:0}
+.english{font:600 30px EB;letter-spacing:8px;margin:18px 0 7px 8px;color:#914631}
+.main{font:normal 148px/1.24 Kai;letter-spacing:19px;margin:0 0 0 19px}
+</style></head>
+<body><div id="film" data-composition-id="film" data-duration="15" data-width="1080" data-height="1920" data-fps="30" data-om-signature="off">
+<div id="dawn"></div><canvas id="town" data-om-id="streets" width="1080" height="1920"></canvas>
+<canvas id="grain" width="1080" height="1920"></canvas>
+<section id="heading" data-om-id="titles">
+<svg width="135" height="78" viewBox="0 0 135 78" fill="none" stroke="#a7432d" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 60Q21 61 27 49H107Q114 61 126 60L115 65H20ZM23 49Q40 49 48 31H87Q94 48 112 49M39 46H94M42 33Q52 33 59 22H76Q83 33 93 33M31 66V73M104 66V73M53 66V73M82 66V73M18 74H117"/><circle cx="99" cy="17" r="12" stroke="none" fill="#c05a39"/></svg>
+<div id="head"><div class="english">POCKET NANNING</div><div class="main" data-var-text="title">三街两巷</div></div>
+<div id="last"><div class="english">南宁 · 三街两巷</div><div class="main" data-var-text="end">老街早市</div></div>
+</section></div>
+<script src="vendor/om.js"></script><script src="market.js"></script>
+<script>
+const $=x=>document.getElementById(x),smooth=(a,b,t)=>{let u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)};
+const paper=$('grain').getContext('2d'),noise=paper.createImageData(1080,1920),rnd=OM.random(88);
+for(let i=0;i<noise.data.length;i+=4){noise.data[i]=noise.data[i+1]=noise.data[i+2]=110+145*rnd();noise.data[i+3]=255}paper.putImageData(noise,0,0);
+const tl=gsap.timeline({paused:true});window.__timelines={film:tl};
+tl.addLabel('scene:dawn',0).addLabel('scene:lane',2.2).addLabel('scene:market',4.8).addLabel('scene:temple',8.7).addLabel('scene:morning',12.2);
+// time, view width in metres at focus, yaw, tilt, focus x/y/z, camera distance
+const keys=[
+ [0,149,-38,38,0,13,12,475],[1.7,123,-32,39,-3,11,18,344],[3.2,54,-21,38,-16,6,35,75],
+ [4.45,19,-11,29,-21,4.5,42,16],[5.55,10.4,-6,14,-21,3.4,43,9],[6.5,9.2,-8,9,-20.7,3,43.6,8.4],
+ [7.2,10.3,-15,9,-17,3.1,43.8,9.5],[8.65,14.1,-18,9,-3.2,4.2,40.4,12.8],
+ [9.7,16.3,-3,13,0,4.5,39.6,14.4],[10.4,18.7,7,19,.6,4.7,39.4,16],
+ [11.4,29,19,33,1.2,5,34,30],[12.6,69,30,44,1,5,19,100],[14,133,40,39,0,12,13,370],[15,148,44,37,0,14,12,480]
+];
+function pose(t){let i=0;while(i<keys.length-2&&keys[i+1][0]<t)i++;const a=keys[Math.max(0,i-1)],b=keys[i],c=keys[i+1],d=keys[Math.min(i+2,keys.length-1)],dt=c[0]-b[0],u=(t-b[0])/dt;
+ return b.map((v,j)=>{let l=(c[j]-a[j])/(c[0]-a[0]),r=(d[j]-b[j])/(d[0]-b[0]);const gradient=(c[j]-v)/dt;
+ const limit=s=>s*gradient>0?Math.sign(s)*Math.min(Math.abs(s),1.8*Math.abs(gradient)):0;
+ return v+(c[j]-v)*u*u*(3-2*u)+u*(1-u)*dt*(limit(l)*(1-u)-limit(r)*u)}).slice(1)}
+const draw=market($('town'));
+function frame(t){const morning=smooth(0,11,t);draw(t,morning,...pose(t));$('dawn').style.opacity=1-morning;
+ $('heading').style.opacity=1-smooth(1.55,2.43,t)+smooth(13.24,14.08,t);$('head').style.opacity=t<8?1:0;$('last').style.opacity=t>=8?1:0;
+}
+OM.clock(tl,frame,15);frame(0);document.fonts.load('80px Kai').then(()=>{draw.letter();frame(tl.time())});
+</script></body></html>

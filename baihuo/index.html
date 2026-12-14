@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-composition-variables='[{"id":"title","type":"string","label":"片名","default":"南宁百货大楼"},{"id":"end","type":"string","label":"尾题","default":"逛朝阳"}]'>
+<head><meta charset="utf-8"><title>南宁百货大楼 · 朝阳路</title>
+<script src="vendor/gsap.min.js"></script><script src="vendor/three.min.js"></script>
+<style id="om-fonts">
+@font-face{font-family:Kai;src:url(assets/fonts/LXGWWenKai-500.woff)}
+@font-face{font-family:EB;src:url(assets/fonts/EBGaramond-600.woff)}
+@font-face{font-family:Hei;src:url(assets/fonts/NotoSansSC-900.woff)}
+</style>
+<style>
+html,body,#film{width:100%;height:100%;overflow:hidden;margin:0}
+#film{position:relative;background:linear-gradient(#e2eee4,#fff1d6 44%,#f6efdf 73%);font-family:Kai,serif;color:#174b3e}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#paper{opacity:.13;mix-blend-mode:multiply}
+#heading{position:absolute;left:0;right:0;top:157px;text-align:center}
+#head,#last{position:absolute;width:100%}#last{opacity:0}
+.english{font:600 30px EB;letter-spacing:8px;margin:18px 0 7px 8px;color:#914631}
+.main{font:normal 130px/1.24 Kai;letter-spacing:12px;margin:0 0 0 12px}
+#last .main{font-size:148px;letter-spacing:19px;margin-left:19px}
+</style></head>
+<body><div id="film" data-composition-id="film" data-width="1080" data-height="1920" data-duration="15" data-fps="30" data-om-signature="off">
+<canvas id="city" data-om-id="chaoyang" width="1080" height="1920"></canvas>
+<canvas id="paper" width="1080" height="1920"></canvas>
+<section id="heading" data-om-id="titles">
+<svg width="135" height="78" viewBox="0 0 135 78" fill="none" stroke="#a7432d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="102" cy="22" r="13" fill="#be5236" stroke="none"/><path d="M7 71H129M19 70V33L42 29V17Q56 8 70 17V27L106 34V70M42 29V70M70 26V70M18 51L42 49H70L106 52M19 46L42 44H70L106 47M51 70V56H61V70M28 58V67M79 58V67M90 58V67M98 58V67M51 24V37M61 24V37M78 34L99 38M26 38L35 36"/></svg>
+<div id="head"><div class="english">POCKET NANNING</div><div class="main" data-var-text="title">南宁百货大楼</div></div>
+<div id="last"><div class="english">南宁 · 朝阳路</div><div class="main" data-var-text="end">逛朝阳</div></div></section></div>
+<script src="vendor/om.js"></script><script src="assets/mark.js"></script><script src="signs.js"></script>
+<script src="environment.js"></script><script src="traffic.js"></script><script src="street.js"></script>
+<script>
+const $=id=>document.getElementById(id),rng=OM.random(1956),paper=$('paper').getContext('2d');
+const grain=paper.createImageData(1080,1920);for(let i=0;i<grain.data.length;i+=4){grain.data[i]=grain.data[i+1]=grain.data[i+2]=115+140*rng();grain.data[i+3]=255}paper.putImageData(grain,0,0);
+const city=chaoyang($('city'));
+const keys=[ // seconds, horizontal span, azimuth, elevation, aim x/y/z
+ [0,242,-32,34,1,21,-19],[1.54,205,-30,31,2,21,-18],[3.3,72,-24,22,12,19,-13],
+ [4.6,42,-28,14,19,21,-20],[5.75,35,-24,10,18,19,-20],[7.1,26,-14,17,13,8,-14],
+ [8.38,19,-4,24,4,4,-6],[9.55,23,8,25,-9,5,-9],[11.05,39,28,21,-27,12,-18],
+ [12.12,84,34,31,-24,14,-19],[13.88,216,34,34,-4,19,-22],[15,245,37,33,-1,20,-22]];
+function pose(t){let i=0;while(i<keys.length-2&&keys[i+1][0]<t)i++;const a=keys[Math.max(0,i-1)],b=keys[i],c=keys[i+1],d=keys[Math.min(keys.length-1,i+2)],dt=c[0]-b[0],u=(t-b[0])/dt;
+ return b.map((v,j)=>v+(c[j]-v)*u*u*(3-2*u)+u*(1-u)*dt*((c[j]-a[j])*(1-u)/(c[0]-a[0])-(d[j]-b[j])*u/(d[0]-b[0]))).slice(1)}
+function smooth(t,a,b){const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}
+function frame(t){const p=pose(t);city(t,...p);
+ $('heading').style.opacity=1-smooth(t,1.58,2.48)+smooth(t,13,13.88);$('head').style.opacity=t<8?1:0;$('last').style.opacity=t>=8?1:0;
+}
+const tl=gsap.timeline({paused:true});window.__timelines={film:tl};tl.addLabel('scene:chaoyang',0).addLabel('scene:north',3.3).addLabel('scene:xinhua',7.1).addLabel('scene:south',9.55).addLabel('scene:street',12.12);
+OM.clock(tl,frame,15);frame(0);
+</script></body></html>

@@ -1,0 +1,18 @@
+{
+ "lat": 22.8121259,
+ "lon": 108.3759455,
+ "rotation": -29.5,
+ "size": 400,
+ "asked": {
+  "lat": 22.81212594583,
+  "lon": 108.3759455125
+ },
+ "moved_m": 0.0,
+ "famous_inside": [
+  "朱槿花厅"
+ ],
+ "famous_cut": [],
+ "keep_missing": [],
+ "place": "南宁国际会展中心朱槿花厅",
+ "osm_base": null
+}

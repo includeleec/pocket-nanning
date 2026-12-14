@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-composition-variables='[{"id":"title","type":"string","label":"片名","default":"建政路夜市"},{"id":"end","type":"string","label":"尾题","default":"宵夜趁热"}]'>
+<head><meta charset="utf-8"><title>建政路夜市 · 把南宁装进口袋</title>
+<script src="vendor/gsap.min.js"></script><script src="vendor/three.min.js"></script>
+<style id="om-fonts">
+@font-face{font-family:Kai;src:url(assets/fonts/LXGWWenKai-500.woff)}
+@font-face{font-family:EB;src:url(assets/fonts/EBGaramond-600.woff)}
+@font-face{font-family:Sign;src:url(assets/fonts/NotoSansSC-900.woff)}
+</style>
+<style>
+html,body,#film{width:100%;height:100%;margin:0;overflow:hidden}
+#film{position:relative;background:linear-gradient(#13254b,#384e73 52%,#192846);color:#ffefc4;font-family:Kai,serif}
+#dusk,canvas{position:absolute;inset:0;width:100%;height:100%}
+#dusk{background:linear-gradient(#2c5482,#91b6c1 38%,#f9cda2 66%,#ae9ea4)}
+#grain{mix-blend-mode:soft-light;opacity:.23}
+#heading{position:absolute;left:0;right:0;top:157px;text-align:center}
+#lead,#last{position:absolute;width:100%}#last{opacity:0}
+.english{font:600 30px EB;letter-spacing:8px;margin:18px 0 7px 8px;color:#ffce88}
+.name{font:normal 138px/1.24 Kai;letter-spacing:16px;margin:0 0 0 16px}
+</style></head>
+<body><div id="film" data-composition-id="film" data-duration="15" data-width="1080" data-height="1920" data-fps="30" data-om-signature="off">
+<div id="dusk"></div><canvas id="market" data-om-id="night-market" width="1080" height="1920"></canvas>
+<canvas id="grain" width="1080" height="1920"></canvas>
+<section id="heading" data-om-id="titles">
+<svg width="135" height="78" viewBox="0 0 135 78" stroke-width="3.6" stroke="#ffcf88" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 36H113Q105 61 79 65V71H56V65Q30 61 22 36ZM27 45H108M40 55H95M44 28C53 20 37 16 47 8M61 28C71 19 55 16 64 6M77 28C87 19 72 18 81 9M89 35L119 6M98 35L128 12"/></svg>
+<div id="lead"><div class="english">POCKET NANNING</div><div class="name" data-var-text="title">建政路夜市</div></div>
+<div id="last"><div class="english">南宁 · 建政路</div><div class="name" data-var-text="end">宵夜趁热</div></div>
+</section></div>
+<script src="vendor/om.js"></script><script src="cast.js"></script><script src="market.js"></script>
+<script>
+const $=id=>document.getElementById(id), rand=OM.random(823);
+const ctx=$('grain').getContext('2d'), img=ctx.createImageData(1080,1920);
+for(let i=0;i<img.data.length;i+=4){img.data[i]=img.data[i+1]=img.data[i+2]=rand()*255;img.data[i+3]=255}ctx.putImageData(img,0,0);
+const tl=gsap.timeline({paused:true});window.__timelines={film:tl};
+tl.addLabel('scene:dusk',0).addLabel('scene:scooter',2.3).addLabel('scene:steam',6.5).addLabel('scene:supper',10).addLabel('scene:lanterns',13.1);
+const draw=market($('market'));
+function frame(t){
+ $('dusk').style.opacity=1-smooth(t,0,10);
+ $('heading').style.opacity=1-smooth(t,1.57,2.25)+smooth(t,13.05,13.95);
+ $('lead').style.opacity=t<8?1:0;$('last').style.opacity=t>=8?1:0;
+ draw(t);
+}
+OM.clock(tl,frame,15);frame(0);
+</script></body></html>

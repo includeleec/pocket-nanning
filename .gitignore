@@ -1,0 +1,41 @@
+# Local state and credentials
+.DS_Store
+.om/
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.npmrc
+.netrc
+secrets.*
+credentials.*
+
+# Rendered movies, thumbnails and reference downloads
+out/
+materials/
+*.mp4
+*.mov
+*.zip
+index-*s.png
+/*.beats.png
+/collection/单片/
+/collection/*.png
+/collection/*.jpg
+
+# Retain only the editable scene layouts and treatments in the work folders.
+/*/work/*
+!/*/work/plot.json
+!/*/work/scene.json
+!/*/work/site.json
+!/*/work/treatment.md
+/collection/work/

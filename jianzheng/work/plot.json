@@ -1,0 +1,16 @@
+{
+ "lat": 22.82522,
+ "lon": 108.33803,
+ "rotation": 0,
+ "size": 32.0,
+ "asked": {
+  "lat": 22.82522,
+  "lon": 108.33803
+ },
+ "moved_m": 0.0,
+ "famous_inside": [],
+ "famous_cut": [],
+ "keep_missing": [],
+ "place": "",
+ "osm_base": null
+}

@@ -1,0 +1,18 @@
+{
+ "lat": 22.81695,
+ "lon": 108.31592,
+ "rotation": 0,
+ "size": 200,
+ "asked": {
+  "lat": 22.81695,
+  "lon": 108.31592
+ },
+ "moved_m": 0.0,
+ "famous_inside": [
+  "城隍庙"
+ ],
+ "famous_cut": [],
+ "keep_missing": [],
+ "place": "中国广西南宁市兴宁区三街两巷",
+ "osm_base": null
+}
